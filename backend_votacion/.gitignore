@@ -1,0 +1,18 @@
+# Entornos virtuales
+venv/
+.venv/
+env/
+__pycache__/
+*.pyc
+
+# Variables de entorno con credenciales sensibles
+.env
+
+# Archivos de llaves criptográficas locales del Servidor
+*.pem
+server_private.pem
+server_public.pem
+
+# Configuraciones de IDEs
+.vscode/
+.idea/
