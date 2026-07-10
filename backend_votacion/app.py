@@ -12,12 +12,9 @@ load_dotenv()
 # --- CONFIGURACIÓN DE LA ELECCIÓN DINÁMICA ---
 # Leemos del .env, si no existe por defecto será 1 minuto
 DURACION_ELECCION_MINUTOS = int(os.getenv("DURACION_ELECCION_MINUTOS", 1))
-FECHA_CIERRE = None  
+FECHA_CIERRE = datetime.now() + timedelta(minutes=DURACION_ELECCION_MINUTOS)
 
 def eleccion_activa():
-    global FECHA_CIERRE
-    if FECHA_CIERRE is None:
-        FECHA_CIERRE = datetime.now() + timedelta(minutes=DURACION_ELECCION_MINUTOS)
     return datetime.now() < FECHA_CIERRE
 
 app = Flask(__name__)
@@ -26,12 +23,7 @@ CORS(app)
 @app.route('/estado-eleccion', methods=['GET'])
 def estado_eleccion():
     """El frontend consultará este endpoint para sincronizar su temporizador"""
-    
-    # 1. Llamamos a eleccion_activa() PRIMERO. 
-    # Esto asegura que si FECHA_CIERRE era None, ahora se inicialice con la fecha real.
     activa = eleccion_activa()
-    
-    # 2. Ahora que FECHA_CIERRE está garantizada, hacemos la matemática
     ahora = datetime.now()
     tiempo_restante = (FECHA_CIERRE - ahora).total_seconds()
     
